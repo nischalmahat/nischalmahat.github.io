@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete Workflow: Klebsiella Genomics Pipeline | Nischal Mahat</title>
+<meta name="description" content="The computational workflow behind Nischal Mahat's Klebsiella pneumoniae One Health genomics project: metadata cleaning and sampling, genome download, quality control with CheckM2 and Kleborate, BV-BRC annotation and result extraction. Code on GitHub. Work in progress.">
+<meta name="author" content="Nischal Mahat">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://nischalmahat.github.io/kp-workflow.html">
+<meta name="theme-color" content="#163A5F">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Social sharing previews (LinkedIn, WhatsApp, Facebook, X/Twitter, email apps) -->
+<meta property="og:site_name" content="Nischal Mahat">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Complete Workflow for My Bioinformatics Project | Nischal Mahat">
+<meta property="og:description" content="The computational workflow behind Nischal Mahat's Klebsiella pneumoniae One Health genomics project: metadata cleaning and sampling, genome download, quality control with CheckM2 and Kleborate, BV-BRC annotation and result extraction. Code on GitHub. Work in progress.">
+<meta property="og:url" content="https://nischalmahat.github.io/kp-workflow.html">
+<meta property="og:image" content="https://nischalmahat.github.io/assets/images/social/og-kp-workflow.png">
+<meta property="og:image:secure_url" content="https://nischalmahat.github.io/assets/images/social/og-kp-workflow.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preview card: Complete Workflow for My Bioinformatics Project | Nischal Mahat">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Complete Workflow for My Bioinformatics Project | Nischal Mahat">
+<meta name="twitter:description" content="The computational workflow behind Nischal Mahat's Klebsiella pneumoniae One Health genomics project: metadata cleaning and sampling, genome download, quality control with CheckM2 and Kleborate, BV-BRC annotation and result extraction. Code on GitHub. Work in progress.">
+<meta name="twitter:image" content="https://nischalmahat.github.io/assets/images/social/og-kp-workflow.png">
+<meta name="twitter:image:alt" content="Preview card: Complete Workflow for My Bioinformatics Project | Nischal Mahat">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "Complete Workflow for My Bioinformatics Project",
+   "author": {
+    "@type": "Person",
+    "@id": "https://nischalmahat.github.io/#person",
+    "name": "Nischal Mahat",
+    "url": "https://nischalmahat.github.io/"
+   },
+   "url": "https://nischalmahat.github.io/kp-workflow.html",
+   "isBasedOn": {
+    "@type": "SoftwareSourceCode",
+    "name": "klebsiella-amr-one-health",
+    "codeRepository": "https://github.com/nischalmahat/klebsiella-amr-one-health",
+    "programmingLanguage": [
+     "Python",
+     "Bash"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://nischalmahat.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Projects",
+     "item": "https://nischalmahat.github.io/projects.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Complete Workflow",
+     "item": "https://nischalmahat.github.io/kp-workflow.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/thesis.css">
+<link rel="stylesheet" href="css/project.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body class="thesis-page project-page">
+<div class="read-progress" aria-hidden="true"><span></span></div>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a href="index.html" class="brand">Nischal Mahat <span>Student Researcher (Microbiology &amp; Computational Biology)</span></a>
+    <ul class="nav-links" id="site-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="certifications.html">Certifications</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ============ TITLE ============ -->
+  <section class="thesis-hero">
+    <div class="container">
+      <div class="thesis-title">
+        <nav aria-label="Breadcrumb"><a href="projects.html" class="crumb"><i data-lucide="arrow-left"></i> Projects</a></nav>
+        <span class="eyebrow-tag">Bioinformatics Workflow</span>
+        <h1>Complete Workflow for My Bioinformatics Project</h1>
+        <p class="hero-sub">How the computational side of my <em>Klebsiella pneumoniae</em> project works: each stage, the tools I used and why, and the code on GitHub.</p>
+        <p class="status-line"><span class="status-pill"><i data-lucide="clock"></i> Work in progress</span></p>
+        <div class="thesis-actions">
+          <a href="#overview" class="btn btn-primary">See the pipeline</a>
+          <a href="https://github.com/nischalmahat/klebsiella-amr-one-health" class="btn btn-outline" target="_blank" rel="noopener"><i data-lucide="git-branch"></i> Code on GitHub</a>
+        </div>
+      </div>
+      <aside class="glance" aria-label="Workflow at a glance">
+        <h2 class="glance-head">Workflow at a glance</h2>
+        <dl>
+          <div><dt>Languages</dt><dd>Python 3, Bash</dd></div>
+          <div><dt>Run in</dt><dd>Jupyter, Ubuntu (WSL), Kaggle, BV-BRC</dd></div>
+          <div><dt>Tools</dt><dd>pandas, NCBI datasets, CheckM2, Kleborate, BV-BRC CGA, requests</dd></div>
+          <div><dt>Code</dt><dd><a class="inline-link" href="https://github.com/nischalmahat/klebsiella-amr-one-health" target="_blank" rel="noopener">klebsiella-amr-one-health</a></dd></div>
+          <div><dt>Status</dt><dd>Stages 1&ndash;4 done, analysis ongoing</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ KEY NUMBERS ============ -->
+  <section class="thesis-stats" aria-label="Key numbers">
+    <div class="container">
+      <div class="stat"><span class="stat-n">300</span><span class="stat-l">genomes sampled and downloaded</span></div>
+      <div class="stat"><span class="stat-n">273</span><span class="stat-l">genomes passed quality control</span></div>
+      <div class="stat"><span class="stat-n">210</span><span class="stat-l">genomes in the balanced analysis set</span></div>
+      <div class="stat"><span class="stat-n">15</span><span class="stat-l">sheets in the results workbook</span></div>
+    </div>
+  </section>
+
+  <!-- ============ BODY ============ -->
+  <section class="thesis-body">
+    <div class="container thesis-layout">
+
+      <aside class="thesis-side">
+        <details class="toc-wrap" open>
+          <summary>Contents</summary>
+          <nav class="toc" aria-label="Workflow contents">
+            <ol>
+              <li><a href="#overview">The pipeline at a glance</a></li>
+              <li><a href="#repository">Code on GitHub</a></li>
+              <li><a href="#stage-1"><span>1</span> Metadata cleaning and sampling</a></li>
+              <li><a href="#stage-2"><span>2</span> Genome download</a></li>
+              <li><a href="#stage-3"><span>3</span> Genome quality control</a></li>
+              <li><a href="#annotation"><span>3&rarr;4</span> Balancing and annotation</a></li>
+              <li><a href="#stage-4"><span>4</span> BV-BRC result extraction</a></li>
+              <li><a href="#next">Next stages (planned)</a></li>
+              <li><a href="#run">Running the code</a></li>
+              <li><a href="#status">Workflow status</a></li>
+            </ol>
+          </nav>
+        </details>
+        <p class="side-note">The research question, study design and full methods are on the project page.</p>
+        <a class="side-link" href="kp-research.html"><i data-lucide="file-text"></i> Research project</a>
+        <a class="side-link" href="https://github.com/nischalmahat/klebsiella-amr-one-health" target="_blank" rel="noopener"><i data-lucide="git-branch"></i> GitHub repository</a>
+      </aside>
+
+      <article class="thesis-article">
+
+<!-- ================= OVERVIEW ================= -->
+<section class="t-sec" id="overview">
+<div class="chap-head"><p class="chap-no">PIPELINE</p><h2>THE PIPELINE AT A GLANCE</h2></div>
+<p>My project compares antibiotic resistance and virulence genes of <em>K. pneumoniae</em> from clinical, animal and environmental sources across five continents (the study design is on the <a class="inline-link" href="kp-research.html">research project page</a>). This page is about the computational part: how I go from a raw NCBI metadata sheet to a clean, quality-checked set of 210 genomes with their annotation results in one workbook.</p>
+
+<figure class="fig fig-flow" id="figure-overview">
+<div class="fig-body"><img src="assets/images/projects/kp-workflow/00-pipeline-overview.svg" alt="Black and white flowchart of the whole workflow: NCBI metadata, Stage 1 clean, group and sample (300 accessions), Stage 2 download genomes (300 files), Stage 3 quality control (273 pass; 10 duplicates and 17 failures excluded), balancing to 210 genomes, BV-BRC CGA annotation, Stage 4 extraction into an Excel workbook, then planned stages: Kleborate scores, phylogeny, statistics and figures." width="760" height="1082" loading="lazy" class="zoomable"></div>
+<figcaption><span class="cap-line"><strong>Overview.</strong> The four coded stages and the BV-BRC annotation step between them. Dashed box = planned. Click to enlarge.</span></figcaption>
+</figure>
+
+<h4 class="mini-head">How I built it</h4>
+<ul class="why">
+  <li><strong>One stage, one script.</strong> Each stage has its own notebook or script, and the output of one stage is the input of the next.</li>
+  <li><strong>Check, do not assume.</strong> Every stage ends with a check: an audit of missing values, a download count, a cross-check of QC numbers, and a validation of every BV-BRC result against my own QC table.</li>
+  <li><strong>Reproducible.</strong> A fixed random seed, tool versions written down, and QC rules set before looking at any result.</li>
+  <li><strong>Free tools only.</strong> Public NCBI data, open-source tools, free Kaggle and BV-BRC accounts.</li>
+</ul>
+</section>
+
+<!-- ================= REPOSITORY ================= -->
+<section class="t-sec" id="repository">
+<div class="chap-head"><p class="chap-no">GITHUB</p><h2>CODE ON GITHUB</h2></div>
+<p>All the code is in my public repository <a class="inline-link" href="https://github.com/nischalmahat/klebsiella-amr-one-health" target="_blank" rel="noopener">nischalmahat/klebsiella-amr-one-health</a>. The notebooks open directly on GitHub with their saved outputs.</p>
+
+<div class="tbl" id="repo-files">
+<p class="tbl-cap"><strong>Repository contents</strong></p>
+<div class="tbl-scroll"><table class="data">
+<thead><tr><th>Stage</th><th>File</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><a class="inline-link" href="https://github.com/nischalmahat/klebsiella-amr-one-health/blob/main/scripts/kp_amr_workflow.ipynb" target="_blank" rel="noopener"><code>kp_amr_workflow.ipynb</code></a></td><td>Metadata cleaning and sampling (Jupyter)</td></tr>
+<tr><td>1</td><td><a class="inline-link" href="https://github.com/nischalmahat/klebsiella-amr-one-health/blob/main/scripts/kp_isolation_groups.py" target="_blank" rel="noopener"><code>kp_isolation_groups.py</code></a></td><td>Module: isolation source &rarr; source group</td></tr>
+<tr><td>1</td><td><a class="inline-link" href="https://github.com/nischalmahat/klebsiella-amr-one-health/blob/main/scripts/kp_continent_groups.py" target="_blank" rel="noopener"><code>kp_continent_groups.py</code></a></td><td>Module: country &rarr; continent</td></tr>
+<tr><td>2</td><td><a class="inline-link" href="https://github.com/nischalmahat/klebsiella-amr-one-health/blob/main/scripts/download_kp_genomes.sh" target="_blank" rel="noopener"><code>download_kp_genomes.sh</code></a></td><td>Genome download (Bash)</td></tr>
+<tr><td>3</td><td><a class="inline-link" href="https://github.com/nischalmahat/klebsiella-amr-one-health/blob/main/scripts/kp_qc_workflow.ipynb" target="_blank" rel="noopener"><code>kp_qc_workflow.ipynb</code></a></td><td>Genome quality control (Kaggle notebook)</td></tr>
+<tr><td>3</td><td><a class="inline-link" href="https://github.com/nischalmahat/klebsiella-amr-one-health/tree/main/QC%20results" target="_blank" rel="noopener"><code>QC results/</code></a></td><td>QC report and QC results for all 300 genomes (Excel)</td></tr>
+<tr><td>3&rarr;4</td><td><a class="inline-link" href="https://github.com/nischalmahat/klebsiella-amr-one-health/blob/main/docs/Sampling%20design%20KP%20210.xlsx" target="_blank" rel="noopener"><code>Sampling design KP 210.xlsx</code></a></td><td>The balanced 210-genome design</td></tr>
+<tr><td>4</td><td><a class="inline-link" href="https://github.com/nischalmahat/klebsiella-amr-one-health/blob/main/scripts/BV_BRC%20CGA%20results%20extractor.py" target="_blank" rel="noopener"><code>BV_BRC CGA results extractor.py</code></a></td><td>BV-BRC result extraction (Python)</td></tr>
+<tr><td>All</td><td><a class="inline-link" href="https://github.com/nischalmahat/klebsiella-amr-one-health/blob/main/docs/requirements.txt" target="_blank" rel="noopener"><code>requirements.txt</code></a></td><td>Every package, tool, version and account needed</td></tr>
+</tbody>
+</table></div>
+<p class="fig-note">The genome files and the Sample ID mapping sheets are part of unpublished work, so they are not in the repository, and accession numbers in the saved notebook outputs are masked.</p>
+</div>
+</section>
+
+<!-- ================= STAGE 1 ================= -->
+<section class="t-sec stage" id="stage-1">
+<div class="chap-head"><p class="chap-no">STAGE 1</p><h2>METADATA CLEANING AND SAMPLING</h2></div>
+<dl class="facts">
+  <div><dt>Code</dt><dd><code>kp_amr_workflow.ipynb</code> + 2 modules</dd></div>
+  <div><dt>Run in</dt><dd>Jupyter Notebook (Python, pandas)</dd></div>
+  <div><dt>Input</dt><dd>NCBI Pathogen Detection metadata (CSV)</dd></div>
+  <div><dt>Output</dt><dd><code>Kp_clean.csv</code>, <code>Kp_sample.csv</code>, 3 accession lists</dd></div>
+</dl>
+<p class="what"><strong>What it does:</strong> cleans the metadata of every <em>K. pneumoniae</em> genome on NCBI and draws a balanced sample of 300 genomes.</p>
+<p>The NCBI metadata is written by many labs, so the same thing is written in many ways. Dates come as &ldquo;2012&rdquo;, &ldquo;2012-05&rdquo; or &ldquo;2018/2019&rdquo;, and missing values hide as text like &ldquo;not collected&rdquo;, which pandas does not see as missing. The isolation source column alone has 2,908 different entries. So the first job is to turn this into a table with one clean year, one source group and one continent for every genome. Then I sample. About 90% of the public genomes are clinical, so a simple random sample would be almost all clinical. Instead I take the same number (20) from each group &times; continent box, which is stratified sampling with equal allocation.</p>
+
+<figure class="fig fig-flow" id="figure-stage-1">
+<div class="fig-body"><img src="assets/images/projects/kp-workflow/01-metadata-cleaning-and-sampling.svg" alt="Black and white flowchart of Stage 1: raw metadata, drop unused columns and empty rows, extract collection year with a regular expression, convert hidden missing words to NaN and remove impossible years, drop incomplete rows and audit, add Isolation_Group using kp_isolation_groups.py, save Kp_clean.csv, add Continent using kp_continent_groups.py, keep 2018 onwards and count each box, stratified random sample of 20 per group and continent (300), save Kp_sample.csv and three accession lists." width="760" height="1219" loading="lazy" class="zoomable"></div>
+<figcaption><span class="cap-line"><strong>Stage 1.</strong> Part A cleans the table (down to <code>Kp_clean.csv</code>), Part B samples it. Dashed boxes are the helper modules.</span></figcaption>
+</figure>
+
+<div class="tbl">
+<p class="tbl-cap"><strong>Tools in this stage</strong></p>
+<div class="tbl-scroll"><table class="data">
+<thead><tr><th>Tool</th><th>Used for</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>pandas</td><td>Loading, cleaning, filtering, grouping and sampling the table</td><td>Each step is a short function, and the row count is printed after every step, so I can see what each step removes</td></tr>
+<tr><td>Regular expressions</td><td>The year from messy dates, keyword rules for isolation sources</td><td>The fields are free text in many formats, so pattern matching works better than exact matching</td></tr>
+<tr><td>Two helper modules</td><td>Source group and continent lookups</td><td>The lookup lists are long (over 3,000 lines), so keeping them outside the notebook keeps it readable and lets me reuse them</td></tr>
+<tr><td>Jupyter Notebook</td><td>Running and explaining each step</td><td>Each step has its own cell, a short explanation and its output</td></tr>
+</tbody>
+</table></div>
+</div>
+
+<p>The isolation source module works in two layers. First it looks the text up in hand-checked lists (2,029 clinical, 431 environmental, 307 animal and 141 unclassified strings). If the text is new or misspelled, keyword rules decide the group, so the code still works on future downloads. The continent module takes the country before the first &ldquo;:&rdquo; in the location and looks it up, matching longer names first so &ldquo;south africa&rdquo; is never read as &ldquo;africa&rdquo; and &ldquo;niger&rdquo; never matches &ldquo;nigeria&rdquo;.</p>
+
+<ul class="docs">
+  <li><a href="https://github.com/nischalmahat/klebsiella-amr-one-health/blob/main/scripts/kp_amr_workflow.ipynb" target="_blank" rel="noopener"><i data-lucide="notebook-pen"></i><span><strong>Stage 1 notebook</strong><em>kp_amr_workflow.ipynb on GitHub</em></span></a></li>
+  <li><a href="https://github.com/nischalmahat/klebsiella-amr-one-health/tree/main/scripts" target="_blank" rel="noopener"><i data-lucide="file-code"></i><span><strong>Helper modules</strong><em>kp_isolation_groups.py, kp_continent_groups.py</em></span></a></li>
+</ul>
+</section>
+
+<!-- ================= STAGE 2 ================= -->
+<section class="t-sec stage" id="stage-2">
+<div class="chap-head"><p class="chap-no">STAGE 2</p><h2>GENOME DOWNLOAD</h2></div>
+<dl class="facts">
+  <div><dt>Code</dt><dd><code>download_kp_genomes.sh</code></dd></div>
+  <div><dt>Run in</dt><dd>Bash on Ubuntu (Windows WSL)</dd></div>
+  <div><dt>Input</dt><dd>The three accession lists from Stage 1</dd></div>
+  <div><dt>Output</dt><dd>300 <code>.fna</code> genome files in 3 folders, plus logs</dd></div>
+</dl>
+<p class="what"><strong>What it does:</strong> downloads every genome in the accession lists, one at a time, into a folder for its source group.</p>
+<p>Downloading 300 genomes by hand from the website would be slow and easy to get wrong. The script reads each accession number, downloads the genome with NCBI&rsquo;s own command-line tool, keeps only the genome sequence file (<code>.fna</code>), and writes the result in a log. If a genome is already in the folder it is skipped, so if the internet cuts out I can just run the script again.</p>
+
+<figure class="fig fig-flow" id="figure-stage-2">
+<div class="fig-body"><img src="assets/images/projects/kp-workflow/02-genome-download.svg" alt="Black and white flowchart of Stage 2: three accession lists, prepare tools and folders, read the next accession, decision whether the genome file is already there (yes: skip), download the genome as a zip with NCBI datasets (on failure write FAILED in the log), extract only the .fna file and log SUCCESS, count expected versus downloaded per group, 300 .fna genome files." width="760" height="919" loading="lazy" class="zoomable"></div>
+<figcaption><span class="cap-line"><strong>Stage 2.</strong> The loop runs once for every accession, for each of the three groups.</span></figcaption>
+</figure>
+
+<div class="tbl">
+<p class="tbl-cap"><strong>Tools in this stage</strong></p>
+<div class="tbl-scroll"><table class="data">
+<thead><tr><th>Tool</th><th>Used for</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>NCBI <code>datasets</code> CLI</td><td>Downloading a genome by its accession number</td><td>It is NCBI&rsquo;s official tool and works from a script, so no manual clicking</td></tr>
+<tr><td>Bash + <code>unzip</code></td><td>The loop, extracting the <code>.fna</code> file, the log</td><td>A simple loop is enough for this job and is easy to read and re-run</td></tr>
+<tr><td>Ubuntu (WSL)</td><td>Running Linux on my Windows laptop</td><td>Most bioinformatics tools are made for Linux</td></tr>
+</tbody>
+</table></div>
+</div>
+
+<ul class="docs">
+  <li><a href="https://github.com/nischalmahat/klebsiella-amr-one-health/blob/main/scripts/download_kp_genomes.sh" target="_blank" rel="noopener"><i data-lucide="file-code"></i><span><strong>Stage 2 script</strong><em>download_kp_genomes.sh on GitHub</em></span></a></li>
+  <li><a href="https://github.com/nischalmahat/klebsiella-amr-one-health#stage-2-genome-download" target="_blank" rel="noopener"><i data-lucide="book-open"></i><span><strong>How to run it</strong><em>Stage 2 in the README</em></span></a></li>
+</ul>
+</section>
+
+<!-- ================= STAGE 3 ================= -->
+<section class="t-sec stage" id="stage-3">
+<div class="chap-head"><p class="chap-no">STAGE 3</p><h2>GENOME QUALITY CONTROL</h2></div>
+<dl class="facts">
+  <div><dt>Code</dt><dd><code>kp_qc_workflow.ipynb</code></dd></div>
+  <div><dt>Run in</dt><dd>Kaggle notebook (CPU), conda environments</dd></div>
+  <div><dt>Input</dt><dd>300 genomes + Sample ID mapping sheets</dd></div>
+  <div><dt>Output</dt><dd>KEEP or EXCLUDE for each genome, with the reason</dd></div>
+</dl>
+<p class="what"><strong>What it does:</strong> removes duplicate genomes and keeps only good-quality <em>K. pneumoniae</em> assemblies.</p>
+<p>Public genomes are not all equally good. Some are incomplete, some are contaminated with DNA from other organisms, some are broken into hundreds of small contigs, and a few are not even the right species. A bad genome can make a gene look absent (incomplete) or present (contamination), so this step protects every result that comes after it. I also found that the same genome can be in NCBI twice, as a GenBank (GCA) and a RefSeq (GCF) copy, so exact duplicates are removed first.</p>
+
+<figure class="fig fig-flow" id="figure-stage-3">
+<div class="fig-body"><img src="assets/images/projects/kp-workflow/03-genome-quality-control.svg" alt="Black and white flowchart of Stage 3: 300 genomes and Sample ID sheets, build the manifest, own FASTA statistics and MD5, decision same MD5 as another genome (yes: remove one copy, 10 duplicates, 290 unique remain), Kleborate in batches of 50, CheckM2 in batches of 25, cross-check the three sources, decision passes all 5 QC rules (no: exclude 17 genomes), keep 273 genomes." width="760" height="1076" loading="lazy" class="zoomable"></div>
+<figcaption><span class="cap-line"><strong>Stage 3.</strong> 300 downloaded &rarr; 290 unique &rarr; 273 pass QC.</span></figcaption>
+</figure>
+
+<div class="tbl">
+<p class="tbl-cap"><strong>Tools in this stage</strong></p>
+<div class="tbl-scroll"><table class="data">
+<thead><tr><th>Tool</th><th>Used for</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Python (<code>hashlib</code>)</td><td>My own contig count, genome size, N50, GC% and an MD5 fingerprint of each sequence</td><td>Two genomes with the same MD5 have exactly the same sequence, even if their names differ</td></tr>
+<tr><td>CheckM2 1.1.0</td><td>Completeness and contamination</td><td>It finds the proteins in a genome and uses trained machine-learning models to predict how complete and how contaminated it is</td></tr>
+<tr><td>Kleborate 3.3.0b1</td><td>Species check, contig statistics</td><td>It is made for <em>Klebsiella</em> and separates <em>K. pneumoniae</em> from close relatives that look similar in the metadata</td></tr>
+<tr><td>Miniforge (conda) + Bioconda</td><td>One separate environment per tool</td><td>CheckM2 and Kleborate need different package versions, so separate environments avoid conflicts</td></tr>
+<tr><td>Kaggle</td><td>Running the whole stage</td><td>CheckM2 needs a lot of memory, and it was killed on my laptop&rsquo;s Linux setup; Kaggle gives free CPU and storage</td></tr>
+</tbody>
+</table></div>
+</div>
+
+<div class="tbl" id="qc-rule">
+<p class="tbl-cap"><strong>QC rule</strong> (based on the KlebNET-GSP criteria, fixed before looking at results)</p>
+<div class="tbl-scroll"><table class="data">
+<thead><tr><th>Criterion</th><th>Rule</th><th>Measured with</th></tr></thead>
+<tbody>
+<tr><td>Completeness</td><td>&ge; 90 %</td><td>CheckM2</td></tr>
+<tr><td>Contamination</td><td>&lt; 5 %</td><td>CheckM2</td></tr>
+<tr><td>Contig count</td><td>&le; 500</td><td>FASTA count</td></tr>
+<tr><td>Genome size</td><td>4.97 &ndash; 6.13 Mb</td><td>FASTA count</td></tr>
+<tr><td>Species</td><td><em>Klebsiella pneumoniae</em></td><td>Kleborate</td></tr>
+</tbody>
+</table></div>
+</div>
+
+<p>Kaggle sessions can disconnect, and CheckM2 takes about 35 minutes for a batch of 25 genomes. So the tools run in batches, and each finished batch is saved as a checkpoint. If the session stops, the next run only does the genomes that are not finished yet. Result files are first written as <code>.part</code> files and renamed at the end, so a half-written file never looks finished.</p>
+
+<p>In the end, 273 genomes passed QC: 87 animal, 96 clinical and 90 environmental.</p>
+
+<ul class="docs">
+  <li><a href="https://github.com/nischalmahat/klebsiella-amr-one-health/blob/main/scripts/kp_qc_workflow.ipynb" target="_blank" rel="noopener"><i data-lucide="notebook-pen"></i><span><strong>Stage 3 notebook</strong><em>kp_qc_workflow.ipynb on GitHub</em></span></a></li>
+  <li><a href="https://github.com/nischalmahat/klebsiella-amr-one-health/tree/main/QC%20results" target="_blank" rel="noopener"><i data-lucide="table"></i><span><strong>QC results</strong><em>QC report and all 300 results (Excel)</em></span></a></li>
+</ul>
+</section>
+
+<!-- ================= BALANCING + ANNOTATION ================= -->
+<section class="t-sec stage" id="annotation">
+<div class="chap-head"><p class="chap-no">STAGE 3 &rarr; 4</p><h2>BALANCING AND BV-BRC ANNOTATION</h2></div>
+<dl class="facts">
+  <div><dt>Design</dt><dd><code>Sampling design KP 210.xlsx</code></dd></div>
+  <div><dt>Run in</dt><dd>BV-BRC website (Comprehensive Genome Analysis)</dd></div>
+  <div><dt>Input</dt><dd>273 genomes that passed QC</dd></div>
+  <div><dt>Output</dt><dd>210 annotation jobs in my BV-BRC workspace</dd></div>
+</dl>
+<p class="what"><strong>What it does:</strong> makes every group &times; continent cell the same size again, then annotates the genomes.</p>
+<p>QC removed different numbers of genomes from different cells, and the smallest cell (Animal, Africa) had 14 left. To keep the comparison fair, every one of the 15 cells was cut down to 14 genomes, giving 210. These were uploaded to BV-BRC and annotated with its Comprehensive Genome Analysis (CGA) service. CGA runs on BV-BRC&rsquo;s servers, so it needs no local computing power, and all 210 genomes go through exactly the same pipeline.</p>
+
+<figure class="fig fig-flow" id="figure-annotation">
+<div class="fig-body"><img src="assets/images/projects/kp-workflow/03b-balancing-and-annotation.svg" alt="Black and white flowchart of balancing and annotation: 273 KEEP genomes, count genomes per group and continent (smallest cell Animal, Africa = 14), keep 14 per cell giving 210 genomes, upload to BV-BRC and run CGA, inside CGA RASTtk annotation, AMRFinderPlus and RGI with CARD for resistance genes, VFDB and Victors for virulence genes, 210 CGA jobs ready for Stage 4." width="520" height="701" loading="lazy" class="zoomable" style="max-width:460px"></div>
+<figcaption><span class="cap-line"><strong>Balancing and annotation.</strong> 15 cells &times; 14 genomes = 210.</span></figcaption>
+</figure>
+
+<div class="tbl">
+<p class="tbl-cap"><strong>What runs inside BV-BRC CGA</strong></p>
+<div class="tbl-scroll"><table class="data">
+<thead><tr><th>Tool / database</th><th>What it finds</th></tr></thead>
+<tbody>
+<tr><td>RASTtk</td><td>Genes (CDS), RNAs, protein families and subsystems</td></tr>
+<tr><td>AMRFinderPlus + NCBI Reference Gene Catalog</td><td>Acquired antibiotic resistance genes</td></tr>
+<tr><td>RGI + CARD</td><td>Antibiotic resistance genes (a second, independent database)</td></tr>
+<tr><td>VFDB and Victors</td><td>Virulence factor genes</td></tr>
+</tbody>
+</table></div>
+</div>
+
+<p class="small-note">Note: after CGA, KP256 showed itself as an assembly-quality outlier (far more predicted genes than the other 209), so it was replaced by KP216 from the same group and continent. The reason is recorded in the design workbook.</p>
+
+<ul class="docs">
+  <li><a href="https://github.com/nischalmahat/klebsiella-amr-one-health/blob/main/docs/Sampling%20design%20KP%20210.xlsx" target="_blank" rel="noopener"><i data-lucide="table"></i><span><strong>Sampling design</strong><em>Sampling design KP 210.xlsx on GitHub</em></span></a></li>
+  <li><a href="kp-research.html#annotation"><i data-lucide="file-text"></i><span><strong>Annotation methods</strong><em>Section 2.7 on the project page</em></span></a></li>
+</ul>
+</section>
+
+<!-- ================= STAGE 4 ================= -->
+<section class="t-sec stage" id="stage-4">
+<div class="chap-head"><p class="chap-no">STAGE 4</p><h2>BV-BRC RESULT EXTRACTION</h2></div>
+<dl class="facts">
+  <div><dt>Code</dt><dd><code>BV_BRC CGA results extractor.py</code></dd></div>
+  <div><dt>Language</dt><dd>Python (requests, pandas, openpyxl)</dd></div>
+  <div><dt>Input</dt><dd>210 CGA jobs + the design workbook</dd></div>
+  <div><dt>Output</dt><dd>One Excel workbook with 15 sheets</dd></div>
+</dl>
+<p class="what"><strong>What it does:</strong> collects the annotation results of all 210 genomes from BV-BRC into one workbook, ready for prevalence tables and statistics.</p>
+<p>Each CGA job has its own results page, and opening 210 jobs to copy four kinds of results by hand would take days and invite copy mistakes. The script talks to BV-BRC through its web API instead. The biggest risk here is mixing up genomes, so the script matches each Sample ID to its BV-BRC Genome ID in two independent ways and checks that both agree. It then compares each genome&rsquo;s length, contig count and GC% from BV-BRC with my own QC table, like a fingerprint, to catch any swapped genome.</p>
+
+<figure class="fig fig-flow" id="figure-stage-4">
+<div class="fig-body"><img src="assets/images/projects/kp-workflow/04-bvbrc-result-extraction.svg" alt="Black and white flowchart of Stage 4: 210 CGA jobs and design workbook, log in and check the account, match Sample ID to Genome ID by two routes, decision do both routes agree (no: FAIL recorded in Validation sheet), check the design, download AMR genes, virulence genes, AMR phenotypes and subsystems with cache and retries, validate against the QC table, write the workbook, Excel workbook with 15 sheets marked READY only if all checks pass." width="760" height="1077" loading="lazy" class="zoomable"></div>
+<figcaption><span class="cap-line"><strong>Stage 4.</strong> Steps [0]&ndash;[5] follow the numbering used in the script.</span></figcaption>
+</figure>
+
+<div class="tbl">
+<p class="tbl-cap"><strong>Tools in this stage</strong></p>
+<div class="tbl-scroll"><table class="data">
+<thead><tr><th>Tool</th><th>Used for</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>BV-BRC API (<code>requests</code>)</td><td>Reading jobs and downloading results</td><td>Gets all 210 genomes the same way, with no copying by hand</td></tr>
+<tr><td><code>urllib3</code> Retry + a local cache</td><td>Retrying failed server calls, resuming a stopped run</td><td>The server sometimes fails or is busy; already downloaded genomes are not fetched again</td></tr>
+<tr><td>pandas + openpyxl</td><td>Gene presence/absence matrices, prevalence tables, the Excel file</td><td>The workbook is the direct input for the statistics stage</td></tr>
+</tbody>
+</table></div>
+</div>
+
+<p>The workbook has one row per gene per genome for AMR and virulence genes, 1/0 presence matrices, prevalence (n, N and %) per source group and per group &times; continent, a subsystem summary, a <code>Validation</code> sheet with every check, and a <code>Not_Extracted</code> sheet listing jobs that were left out and why.</p>
+
+<ul class="docs">
+  <li><a href="https://github.com/nischalmahat/klebsiella-amr-one-health/blob/main/scripts/BV_BRC%20CGA%20results%20extractor.py" target="_blank" rel="noopener"><i data-lucide="file-code"></i><span><strong>Stage 4 script</strong><em>BV_BRC CGA results extractor.py on GitHub</em></span></a></li>
+  <li><a href="https://github.com/nischalmahat/klebsiella-amr-one-health#stage-4-bv-brc-result-extraction" target="_blank" rel="noopener"><i data-lucide="book-open"></i><span><strong>How to run it</strong><em>Stage 4 in the README</em></span></a></li>
+</ul>
+</section>
+
+<!-- ================= NEXT STAGES ================= -->
+<section class="t-sec stage" id="next">
+<div class="chap-head"><p class="chap-no">NEXT</p><h2>NEXT STAGES (PLANNED)</h2></div>
+<p>These stages are not finished yet. Their code will be added to the same repository as each one is done. The tests and their reasons are explained in Section 2.11 of the <a class="inline-link" href="kp-research.html#statistics">research project page</a>.</p>
+
+<figure class="fig fig-flow" id="figure-next">
+<div class="fig-body"><img src="assets/images/projects/kp-workflow/05-planned-stages.svg" alt="Black and white flowchart of the planned stages, all dashed: the 210-genome analysis set branches into Kleborate (sequence type, virulence and resistance scores, convergent strains), phylogeny (BV-BRC Codon Tree with RAxML, annotated in iTOL) and the focused gene panel; these join into statistics (confidence intervals, Fisher-Freeman-Halton with Cramér's V, Kruskal-Wallis with Dunn, odds ratio, Benjamini-Hochberg correction) and then figures (heatmaps and bubble grids)." width="760" height="597" loading="lazy" class="zoomable"></div>
+<figcaption><span class="cap-line"><strong>Planned stages.</strong> Dashed = not done yet.</span></figcaption>
+</figure>
+
+<div class="tbl">
+<p class="tbl-cap"><strong>Tools that will be used</strong></p>
+<div class="tbl-scroll"><table class="data">
+<thead><tr><th>Tool</th><th>Question it answers</th></tr></thead>
+<tbody>
+<tr><td>Kleborate</td><td>Which sequence types are there, and which genomes are hypervirulent (virulence score &ge; 3) or convergent (also resistance score &ge; 1)?</td></tr>
+<tr><td>BV-BRC Codon Tree (RAxML) + iTOL</td><td>Do genomes from different sources share close lineages?</td></tr>
+<tr><td>SciPy, statsmodels, scikit-posthocs</td><td>Is carrying a gene, or a higher score, linked to the source, after correcting for many tests?</td></tr>
+<tr><td>Matplotlib, seaborn</td><td>Heatmaps and bubble grids of gene prevalence and scores by source and continent</td></tr>
+</tbody>
+</table></div>
+</div>
+</section>
+
+<!-- ================= RUN ================= -->
+<section class="t-sec" id="run">
+<div class="chap-head"><p class="chap-no">REPRODUCE</p><h2>RUNNING THE CODE</h2></div>
+<p>The stages run in order: 1 &rarr; 2 &rarr; 3 &rarr; (balancing and BV-BRC CGA) &rarr; 4. Everything needed is listed in <a class="inline-link" href="https://github.com/nischalmahat/klebsiella-amr-one-health/blob/main/docs/requirements.txt" target="_blank" rel="noopener">requirements.txt</a>, and the full setup is in the <a class="inline-link" href="https://github.com/nischalmahat/klebsiella-amr-one-health#setup" target="_blank" rel="noopener">README</a>.</p>
+<div class="tbl-scroll"><table class="data">
+<thead><tr><th>Need</th><th>For</th></tr></thead>
+<tbody>
+<tr><td>Python 3 with pandas, requests, openpyxl</td><td>Stages 1 and 4</td></tr>
+<tr><td>NCBI <code>datasets</code> + <code>unzip</code></td><td>Stage 2</td></tr>
+<tr><td>Kaggle (or any Linux machine), CheckM2 1.1.0, Kleborate 3.3.0b1</td><td>Stage 3</td></tr>
+<tr><td>A free BV-BRC account</td><td>Annotation and Stage 4</td></tr>
+</tbody>
+</table></div>
+<details class="fold code-fold">
+  <summary><h3>Show the commands</h3><span class="sum-sub">Stage 2 and Stage 4 from the terminal</span></summary>
+  <pre class="code" tabindex="0"><code>git clone https://github.com/nischalmahat/klebsiella-amr-one-health.git
+cd klebsiella-amr-one-health
+pip install -r docs/requirements.txt
+
+# Stage 2: edit BASE at the top of the script first
+bash scripts/download_kp_genomes.sh
+
+# Stage 4: quick test on two genomes, then all 210
+python "scripts/BV_BRC CGA results extractor.py" --only KP001 KP002
+python "scripts/BV_BRC CGA results extractor.py"</code></pre>
+</details>
+</section>
+
+<!-- ================= STATUS ================= -->
+<section class="t-sec" id="status">
+<div class="chap-head"><p class="chap-no">STATUS</p><h2>WORKFLOW STATUS</h2></div>
+<aside class="notice" role="note">
+  <i data-lucide="clock"></i>
+  <div>
+    <strong>This workflow will be updated</strong>
+    <p>Stages 1 to 4 are complete and their code is on GitHub. The remaining stages will be added to this page and to the repository as they are finished, and the earlier stages will be revised if needed.</p>
+    <ul class="notice-chips" aria-label="Stages still to be added">
+      <li>Kleborate scoring</li>
+      <li>Phylogenetic analysis</li>
+      <li>Statistical analysis</li>
+      <li>Figures</li>
+    </ul>
+  </div>
+</aside>
+</section>
+
+        <footer class="thesis-end">
+          <a href="projects.html" class="btn btn-outline"><i data-lucide="arrow-left"></i> Back to projects</a>
+          <a href="kp-research.html" class="btn btn-outline"><i data-lucide="file-text"></i> Research project</a>
+          <a href="https://github.com/nischalmahat/klebsiella-amr-one-health" class="btn btn-primary" target="_blank" rel="noopener"><i data-lucide="git-branch"></i> View on GitHub</a>
+        </footer>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure" hidden>
+  <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+  <img alt="">
+</div>
+<button type="button" class="to-top" id="to-top" aria-label="Back to top"><i data-lucide="arrow-up"></i></button>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="footer-brand">Nischal Mahat</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://github.com/nischalmahat" target="_blank" rel="noopener me">GitHub</a>
+    </nav>
+    <span class="footer-note">© <span id="year">2026</span> Nischal Mahat · Lalitpur, Nepal</span>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script src="js/thesis.js"></script>
+<script>if (window.lucide) lucide.createIcons();</script>
+</body>
+</html>

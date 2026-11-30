@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1219" width="760" height="1219" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" role="img" aria-label="Stage 1 flowchart: metadata cleaning and sampling">
+<title>Stage 1 flowchart: metadata cleaning and sampling</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect width="760" height="1219" fill="#fff"/>
+<polygon points="54,24 480,24 466,83 40,83" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="70" y="48" font-size="15.5" font-weight="700">Kp_all_metadata.csv</text>
+<text x="70" y="68" font-size="13.5">Raw metadata from NCBI Pathogen Detection</text>
+<line x1="260.0" y1="83" x2="260.0" y2="122" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="40" y="123" width="440" height="80" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="147" font-size="15.5" font-weight="700">Remove what is not needed</text>
+<text x="58" y="167" font-size="13.5">Drop Strain, Isolate, BioSample; drop empty rows</text>
+<text x="58" y="187" font-size="12" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace">pandas: drop(), dropna()</text>
+<line x1="260.0" y1="203" x2="260.0" y2="242" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="40" y="243" width="440" height="80" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="267" font-size="15.5" font-weight="700">Get the collection year</text>
+<text x="58" y="287" font-size="13.5">First 4-digit number in the date text</text>
+<text x="58" y="307" font-size="12" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace">regex: (\d{4})</text>
+<line x1="260.0" y1="323" x2="260.0" y2="362" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="40" y="363" width="440" height="99" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="387" font-size="15.5" font-weight="700">Find hidden missing values</text>
+<text x="58" y="407" font-size="13.5">"unknown", "not collected" ... become NaN;</text>
+<text x="58" y="426" font-size="13.5">years outside 1990–2025 set to missing</text>
+<text x="58" y="446" font-size="12" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace">pandas string methods</text>
+<line x1="260.0" y1="462" x2="260.0" y2="501" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="40" y="502" width="440" height="59" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="526" font-size="15.5" font-weight="700">Drop incomplete rows and audit</text>
+<text x="58" y="546" font-size="13.5">Audit must show 0 NaN and 0 missing words</text>
+<line x1="260.0" y1="561" x2="260.0" y2="600" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="40" y="601" width="440" height="59" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="625" font-size="15.5" font-weight="700">Add Isolation_Group</text>
+<text x="58" y="645" font-size="13.5">Clinical, Environmental, Animal, Unclassified</text>
+<rect x="526" y="582.0" width="222" height="97" rx="2" fill="#fff" stroke="#000" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="540" y="606.0" font-size="15.5" font-weight="700">kp_isolation_groups.py</text>
+<text x="540" y="626.0" font-size="13.5">2,908 source strings</text>
+<text x="540" y="645.0" font-size="13.5">1. hand-checked lists</text>
+<text x="540" y="664.0" font-size="13.5">2. regex keyword rules</text>
+<line x1="480" y1="630.5" x2="526" y2="630.5" stroke="#000" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="260.0" y1="660" x2="260.0" y2="699" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<polygon points="54,700 480,700 466,759 40,759" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="70" y="724" font-size="15.5" font-weight="700">Kp_clean.csv</text>
+<text x="70" y="744" font-size="13.5">Clean table, saved before sampling</text>
+<line x1="260.0" y1="759" x2="260.0" y2="798" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="40" y="799" width="440" height="59" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="823" font-size="15.5" font-weight="700">Add Continent</text>
+<text x="58" y="843" font-size="13.5">Country taken from Location, then looked up</text>
+<rect x="526" y="780.0" width="222" height="97" rx="2" fill="#fff" stroke="#000" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="540" y="804.0" font-size="15.5" font-weight="700">kp_continent_groups.py</text>
+<text x="540" y="824.0" font-size="13.5">country → continent</text>
+<text x="540" y="843.0" font-size="13.5">(UN geoscheme),</text>
+<text x="540" y="862.0" font-size="13.5">longest names first</text>
+<line x1="480" y1="828.5" x2="526" y2="828.5" stroke="#000" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="260.0" y1="858" x2="260.0" y2="897" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="40" y="898" width="440" height="59" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="922" font-size="15.5" font-weight="700">Keep 2018 onwards, count each box</text>
+<text x="58" y="942" font-size="13.5">Group × continent table checked before sampling</text>
+<line x1="260.0" y1="957" x2="260.0" y2="996" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="40" y="997" width="440" height="99" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="1021" font-size="15.5" font-weight="700">Stratified random sample</text>
+<text x="58" y="1041" font-size="13.5">20 genomes per group × continent, random_state=42</text>
+<text x="58" y="1060" font-size="13.5">3 groups × 5 continents × 20 = 300</text>
+<text x="58" y="1080" font-size="12" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace">pandas: groupby().sample()</text>
+<line x1="260.0" y1="1096" x2="260.0" y2="1135" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<polygon points="54,1136 480,1136 466,1195 40,1195" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="70" y="1160" font-size="15.5" font-weight="700">Kp_sample.csv + 3 accession lists</text>
+<text x="70" y="1180" font-size="13.5">clinical / environmental / animal _assembly.txt</text>
+</svg>

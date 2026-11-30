@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery | Nischal Mahat</title>
+<meta name="description" content="Photos and figures from Nischal Mahat's BSc thesis on MRSA, lab training and internships, culture plates, a Klebsiella AMR pilot study and mini projects.">
+<meta name="author" content="Nischal Mahat">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://nischalmahat.github.io/gallery.html">
+<meta name="theme-color" content="#163A5F">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Social sharing previews (LinkedIn, WhatsApp, Facebook, X/Twitter, email apps) -->
+<meta property="og:site_name" content="Nischal Mahat">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Gallery | Nischal Mahat">
+<meta property="og:description" content="Photos and figures from Nischal Mahat's BSc thesis on MRSA, lab training and internships, culture plates, a Klebsiella AMR pilot study and mini projects.">
+<meta property="og:url" content="https://nischalmahat.github.io/gallery.html">
+<meta property="og:image" content="https://nischalmahat.github.io/assets/images/social/og-default.png">
+<meta property="og:image:secure_url" content="https://nischalmahat.github.io/assets/images/social/og-default.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Preview card: Gallery | Nischal Mahat">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gallery | Nischal Mahat">
+<meta name="twitter:description" content="Photos and figures from Nischal Mahat's BSc thesis on MRSA, lab training and internships, culture plates, a Klebsiella AMR pilot study and mini projects.">
+<meta name="twitter:image" content="https://nischalmahat.github.io/assets/images/social/og-default.png">
+<meta name="twitter:image:alt" content="Preview card: Gallery | Nischal Mahat">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://nischalmahat.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Gallery",
+     "item": "https://nischalmahat.github.io/gallery.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a href="index.html" class="brand">Nischal Mahat <span>Student Researcher (Microbiology &amp; Computational Biology)</span></a>
+    <ul class="nav-links" id="site-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="certifications.html">Certifications</a></li>
+      <li><a href="gallery.html" class="active" aria-current="page">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main id="main">
+  <!--
+    NOTE TO SELF
+    Each tab maps to a folder in assets/images/gallery/.
+    To add a photo, copy one <figure class="g-item"> block inside the right panel and change:
+      1. href and src  -> the path to your file (spaces in a file name are written as %20)
+      2. alt           -> a plain description of what is in the picture
+      3. figcaption    -> the label people will read
+    The tab counter and the full-screen viewer update by themselves.
+  -->
+  <section class="hero" style="padding-bottom:20px;">
+    <div class="container" style="grid-template-columns:1fr;max-width:820px;">
+      <div>
+        <span class="eyebrow-tag">Archive · Gallery</span>
+        <h1 style="font-size:clamp(2rem,4vw,2.8rem);">Gallery</h1>
+        <p class="hero-lede">Photos from my thesis work, my trainings, a Klebsiella AMR pilot study and mini projects.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:10px;">
+    <div class="container">
+      <h2 class="visually-hidden">Photo categories</h2>
+      <div class="gallery-tabs" role="tablist" aria-label="Gallery categories">
+        <button type="button" class="gallery-tab active" role="tab" id="tab-thesis-work" aria-selected="true" aria-controls="panel-thesis-work" data-target="panel-thesis-work" data-slug="thesis-work">Thesis Work</button>
+        <button type="button" class="gallery-tab" role="tab" id="tab-charts" aria-selected="false" aria-controls="panel-charts" data-target="panel-charts" data-slug="charts">Charts</button>
+        <button type="button" class="gallery-tab" role="tab" id="tab-training" aria-selected="false" aria-controls="panel-training" data-target="panel-training" data-slug="training">Training &amp; Internships</button>
+        <button type="button" class="gallery-tab" role="tab" id="tab-culture-plates" aria-selected="false" aria-controls="panel-culture-plates" data-target="panel-culture-plates" data-slug="culture-plates">Culture Plates</button>
+        <button type="button" class="gallery-tab" role="tab" id="tab-klebsiella-amr-pilot" aria-selected="false" aria-controls="panel-pilot" data-target="panel-pilot" data-slug="klebsiella-amr-pilot">Klebsiella AMR Pilot Study</button>
+        <button type="button" class="gallery-tab" role="tab" id="tab-mini-projects" aria-selected="false" aria-controls="panel-mini-projects" data-target="panel-mini-projects" data-slug="mini-projects">Mini Projects</button>
+      </div>
+      <p class="gallery-hint"><i data-lucide="zoom-in"></i> Click any image to open it full screen. Click again, or use the + button, to zoom in.</p>
+
+      <!-- maps to assets/images/gallery/thesis-work/ -->
+      <div id="panel-thesis-work" class="gallery-panel active" role="tabpanel" aria-labelledby="tab-thesis-work" tabindex="0">
+        <div class="gallery-masonry">
+          <figure class="g-item">
+            <a class="g-media" href="assets/images/gallery/thesis-work/nasal-swab-collection.jpg">
+              <img src="assets/images/gallery/thesis-work/nasal-swab-collection.jpg" alt="Nischal Mahat in a lab coat collecting a nasal swab from the anterior nares of a student participant" width="608" height="534" loading="lazy">
+            </a>
+            <figcaption>Nasal swab collection from the anterior nares of a participant</figcaption>
+          </figure>
+          <figure class="g-item">
+            <a class="g-media" href="assets/images/gallery/thesis-work/questionnaire-data-collection.jpg">
+              <img src="assets/images/gallery/thesis-work/questionnaire-data-collection.jpg" alt="Nischal Mahat filling in a structured questionnaire with a student participant at a table" width="685" height="534" loading="lazy">
+            </a>
+            <figcaption>Collecting demographic and risk factor data with a structured questionnaire</figcaption>
+          </figure>
+        </div>
+        <p class="gallery-empty"><i data-lucide="image"></i>Photos for this section are coming soon.</p>
+      </div>
+
+      <!-- maps to assets/images/gallery/charts/  (figures from the BSc thesis, captions exactly as in the thesis) -->
+      <div id="panel-charts" class="gallery-panel" role="tabpanel" aria-labelledby="tab-charts" tabindex="0">
+        <div class="gallery-masonry g-uniform">
+          <figure class="g-item g-chart">
+            <a class="g-media" href="assets/images/gallery/charts/figure-2-culture-results.png">
+              <img src="assets/images/gallery/charts/figure-2-culture-results.png" alt="Pie chart of culture results from 40 nasal swab samples: 62.5% coagulase negative Staphylococcus, 35% Staphylococcus aureus, 2.5% no growth" width="2286" height="969" loading="lazy">
+            </a>
+            <figcaption><strong>Figure 2:</strong> Illustration of bacterial culture positive and negative of nasal swab samples<a class="g-source" href="thesis.html#figure-2">BSc thesis</a></figcaption>
+          </figure>
+          <figure class="g-item g-chart">
+            <a class="g-media" href="assets/images/gallery/charts/figure-3-s-aureus-by-gender.png">
+              <img src="assets/images/gallery/charts/figure-3-s-aureus-by-gender.png" alt="Bar chart of S. aureus positive percentage in female and male samples" width="701" height="532" loading="lazy">
+            </a>
+            <figcaption><strong>Figure 3:</strong> Distribution of <em>S. aureus</em> in Male and Female Samples<a class="g-source" href="thesis.html#figure-3">BSc thesis</a></figcaption>
+          </figure>
+          <figure class="g-item g-chart">
+            <a class="g-media" href="assets/images/gallery/charts/figure-4-s-aureus-antibiogram.png">
+              <img src="assets/images/gallery/charts/figure-4-s-aureus-antibiogram.png" alt="Stacked bar chart of sensitive, intermediate and resistant percentages for each antibiotic among S. aureus isolates" width="1251" height="727" loading="lazy">
+            </a>
+            <figcaption><strong>Figure 4:</strong> Illustration showing antibiotics sensitivity patterns of each antibiotic in percentages<a class="g-source" href="thesis.html#figure-4">BSc thesis</a></figcaption>
+          </figure>
+          <figure class="g-item g-chart">
+            <a class="g-media" href="assets/images/gallery/charts/figure-5-1-mrsa-overall.png">
+              <img src="assets/images/gallery/charts/figure-5-1-mrsa-overall.png" alt="Pie chart: MRSA 25% of the entire study population, 75% S. aureus and other bacteria" width="768" height="744" loading="lazy">
+            </a>
+            <figcaption><strong>Figure 5.1:</strong> Overall Distribution of MRSA among the entire Study population<a class="g-source" href="thesis.html#figure-5-1">BSc thesis</a></figcaption>
+          </figure>
+          <figure class="g-item g-chart">
+            <a class="g-media" href="assets/images/gallery/charts/figure-5-2-mrsa-vs-mssa.png">
+              <img src="assets/images/gallery/charts/figure-5-2-mrsa-vs-mssa.png" alt="Pie chart: 71.4% MRSA and 28.6% MSSA among S. aureus isolates" width="1089" height="921" loading="lazy">
+            </a>
+            <figcaption><strong>Figure 5.2:</strong> Distribution of MRSA and MSSA among <em>S. aureus</em> isolates<a class="g-source" href="thesis.html#figure-5-2">BSc thesis</a></figcaption>
+          </figure>
+          <figure class="g-item g-chart">
+            <a class="g-media" href="assets/images/gallery/charts/figure-6-mrsa-antibiogram.png">
+              <img src="assets/images/gallery/charts/figure-6-mrsa-antibiogram.png" alt="Stacked bar chart of sensitive, intermediate and resistant percentages for each antibiotic among MRSA isolates" width="1252" height="722" loading="lazy">
+            </a>
+            <figcaption><strong>Figure 6:</strong> Illustration of the antibiotic sensitivity patterns of each antibiotic among the MRSA isolates<a class="g-source" href="thesis.html#figure-6">BSc thesis</a></figcaption>
+          </figure>
+          <figure class="g-item g-chart">
+            <a class="g-media" href="assets/images/gallery/charts/figure-7-mrsa-risk-factors.png">
+              <img src="assets/images/gallery/charts/figure-7-mrsa-risk-factors.png" alt="Horizontal bar chart of potential risk factors reported among the 10 MRSA positive participants, led by crowded living with 9 cases" width="1856" height="1087" loading="lazy">
+            </a>
+            <figcaption><strong>Figure 7:</strong> Distribution of potential risk factors among MRSA isolates<a class="g-source" href="thesis.html#figure-7">BSc thesis</a></figcaption>
+          </figure>
+          <figure class="g-item g-chart">
+            <a class="g-media" href="assets/images/gallery/charts/figure-8-mdr-s-aureus.png">
+              <img src="assets/images/gallery/charts/figure-8-mdr-s-aureus.png" alt="Pie chart: 71.4% of S. aureus isolates multi-drug resistant, 28.6% not" width="2286" height="972" loading="lazy">
+            </a>
+            <figcaption><strong>Figure 8:</strong> MDR Distribution Among <em>S. aureus</em> Isolates<a class="g-source" href="thesis.html#figure-8">BSc thesis</a></figcaption>
+          </figure>
+          <figure class="g-item g-chart">
+            <a class="g-media" href="assets/images/gallery/charts/figure-9-mdr-mrsa.png">
+              <img src="assets/images/gallery/charts/figure-9-mdr-mrsa.png" alt="Pie chart: 80% of MRSA isolates multi-drug resistant, 20% not" width="681" height="794" loading="lazy">
+            </a>
+            <figcaption><strong>Figure 9:</strong> Distribution of MDR-MRSA among MRSA isolates<a class="g-source" href="thesis.html#figure-9">BSc thesis</a></figcaption>
+          </figure>
+        </div>
+        <p class="gallery-empty"><i data-lucide="bar-chart-3"></i>Charts for this section are coming soon.</p>
+      </div>
+
+      <!-- maps to assets/images/gallery/training-internships/ -->
+      <div id="panel-training" class="gallery-panel" role="tabpanel" aria-labelledby="tab-training" tabindex="0">
+        <div class="gallery-masonry">
+          <figure class="g-item g-dark">
+            <a class="g-media" href="assets/images/gallery/training-internships/hpv-pcr-gel-electrophoresis.png">
+              <img src="assets/images/gallery/training-internships/hpv-pcr-gel-electrophoresis.png" alt="Agarose gel image titled HPV Detection with lanes labelled Ladder, Sample 1, POS, Sample 2, Sample 3 and POS, and marker sizes 100, 200 and 600 bp" width="531" height="350" loading="lazy">
+            </a>
+            <figcaption>Agarose gel electrophoresis of conventional PCR products for HPV detection. Lanes, left to right: 100 bp DNA ladder (Solis BioDyne), Sample 1, positive control, Sample 2, Sample 3, positive control.</figcaption>
+          </figure>
+          <figure class="g-item">
+            <a class="g-media" href="assets/images/gallery/training-internships/hpv-qpcr-amplification-plot.jpg">
+              <img src="assets/images/gallery/training-internships/hpv-qpcr-amplification-plot.jpg" alt="Real-time PCR software screen showing amplification curves in the ROX channel and a results table where sample 13 is highlighted with a ROX Ct value of 18.8" width="1430" height="790" loading="lazy">
+            </a>
+            <figcaption>Multiplex real-time PCR (qPCR) amplification plot for HPV detection, ROX channel. Sample 13 (highlighted row) shows positive amplification, Ct 18.8.</figcaption>
+          </figure>
+        </div>
+        <p class="gallery-empty"><i data-lucide="image"></i>Photos for this section are coming soon.</p>
+      </div>
+
+      <!-- maps to assets/images/gallery/culture-plates/ -->
+      <div id="panel-culture-plates" class="gallery-panel" role="tabpanel" aria-labelledby="tab-culture-plates" tabindex="0">
+        <div class="gallery-masonry">
+          <figure class="g-item">
+            <a class="g-media" href="assets/images/gallery/culture-plates/s-aureus-colonies-on-msa.jpg">
+              <img src="assets/images/gallery/culture-plates/s-aureus-colonies-on-msa.jpg" alt="Golden yellow S. aureus colonies on a Mannitol Salt Agar plate, streaked from a nasal swab sample" width="606" height="674" loading="lazy">
+            </a>
+            <figcaption><em>S. aureus</em> colonies on Mannitol Salt Agar<span class="g-note">Confirmed via catalase and coagulase testing</span></figcaption>
+          </figure>
+          <figure class="g-item">
+            <a class="g-media" href="assets/images/gallery/culture-plates/colonies-on-blood-agar.jpg">
+              <img src="assets/images/gallery/culture-plates/colonies-on-blood-agar.jpg" alt="White colonies streaked on a blood agar plate" width="628" height="684" loading="lazy">
+            </a>
+            <figcaption>Colonies on blood agar</figcaption>
+          </figure>
+          <figure class="g-item">
+            <a class="g-media" href="assets/images/gallery/culture-plates/ast-s-aureus-plate-a.jpg">
+              <img src="assets/images/gallery/culture-plates/ast-s-aureus-plate-a.jpg" alt="Antibiotic susceptibility test of S. aureus on Mueller-Hinton agar with five antibiotic discs and measured zones of inhibition" width="750" height="733" loading="lazy">
+            </a>
+            <figcaption>Antibiotic susceptibility test of <em>S. aureus</em>, plate A</figcaption>
+          </figure>
+          <figure class="g-item">
+            <a class="g-media" href="assets/images/gallery/culture-plates/ast-s-aureus-plate-b.jpg">
+              <img src="assets/images/gallery/culture-plates/ast-s-aureus-plate-b.jpg" alt="Antibiotic susceptibility test of S. aureus on Mueller-Hinton agar with a second set of antibiotic discs and measured zones of inhibition" width="761" height="858" loading="lazy">
+            </a>
+            <figcaption>Antibiotic susceptibility test of <em>S. aureus</em>, plate B</figcaption>
+          </figure>
+        </div>
+        <p class="gallery-empty"><i data-lucide="image"></i>Photos for this section are coming soon.</p>
+      </div>
+
+
+      <!-- maps to assets/images/gallery/klebsiella-amr-pilot/ -->
+      <div id="panel-pilot" class="gallery-panel" role="tabpanel" aria-labelledby="tab-klebsiella-amr-pilot" tabindex="0">
+        <p class="gallery-hint"><i data-lucide="info"></i><span>Early pilot run on 90 <em>K. pneumoniae</em> genomes. The full study (in progress) is on the <a href="kp-research.html">Klebsiella project page</a>.</span></p>
+        <div class="gallery-masonry">
+          <figure class="g-item">
+            <a class="g-media" href="assets/images/gallery/klebsiella-amr-pilot/kp-subsystems-by-isolation-group-heatmap.png">
+              <img src="assets/images/gallery/klebsiella-amr-pilot/kp-subsystems-by-isolation-group-heatmap.png" alt="Heatmap of functional subsystems against isolation group (Clinical, Environmental, Animal) with an abundance percent colour scale" width="3015" height="3564" loading="lazy">
+            </a>
+            <figcaption>Heatmap of functional subsystems across <em>K. pneumoniae</em> isolation groups</figcaption>
+          </figure>
+          <figure class="g-item">
+            <a class="g-media" href="assets/images/gallery/klebsiella-amr-pilot/kp-amr-gene-presence-by-genome-heatmap.png">
+              <img src="assets/images/gallery/klebsiella-amr-pilot/kp-amr-gene-presence-by-genome-heatmap.png" alt="Presence and absence heatmap of the focused antibiotic resistance gene panel across 90 K. pneumoniae genomes, grouped by isolation source" width="3600" height="1619" loading="lazy">
+            </a>
+            <figcaption>AMR gene presence across 90 <em>K. pneumoniae</em> genomes (focused gene panel)</figcaption>
+          </figure>
+          <figure class="g-item">
+            <a class="g-media" href="assets/images/gallery/klebsiella-amr-pilot/kp-amr-gene-prevalence-by-group-heatmap.png">
+              <img src="assets/images/gallery/klebsiella-amr-pilot/kp-amr-gene-prevalence-by-group-heatmap.png" alt="Heatmap of antibiotic resistance gene prevalence as percent of genomes in the clinical, environmental and animal groups, with genes arranged by drug class" width="2897" height="2207" loading="lazy">
+            </a>
+            <figcaption>AMR gene prevalence by isolation group</figcaption>
+          </figure>
+          <figure class="g-item">
+            <a class="g-media" href="assets/images/gallery/klebsiella-amr-pilot/kp-drug-class-prevalence-by-group-heatmap.png">
+              <img src="assets/images/gallery/klebsiella-amr-pilot/kp-drug-class-prevalence-by-group-heatmap.png" alt="Heatmap of drug-class prevalence as percent of genomes in the clinical, environmental and animal groups" width="2168" height="1538" loading="lazy">
+            </a>
+            <figcaption>Drug-class prevalence by isolation group</figcaption>
+          </figure>
+          <figure class="g-item">
+            <a class="g-media" href="assets/images/gallery/klebsiella-amr-pilot/kp-isolates-circular-phylogenetic-tree.jpg">
+              <img src="assets/images/gallery/klebsiella-amr-pilot/kp-isolates-circular-phylogenetic-tree.jpg" alt="Circular phylogenetic tree of Klebsiella pneumoniae isolates with an outer ring coloured by isolation group" width="769" height="538" loading="lazy">
+            </a>
+            <figcaption>Circular phylogenetic tree of <em>K. pneumoniae</em> isolates, coloured by isolation group</figcaption>
+          </figure>
+        </div>
+        <p class="gallery-empty"><i data-lucide="image"></i>Figures for this section are coming soon.</p>
+      </div>
+
+      <!-- maps to assets/images/gallery/mini-projects/ -->
+      <div id="panel-mini-projects" class="gallery-panel" role="tabpanel" aria-labelledby="tab-mini-projects" tabindex="0">
+        <div class="gallery-masonry">
+          <figure class="g-item">
+            <a class="g-media" href="assets/images/gallery/mini-projects/gene-therapy-ada-scid-model-angled-view.jpg">
+              <img src="assets/images/gallery/mini-projects/gene-therapy-ada-scid-model-angled-view.jpg" alt="Angled view of a hand-made gene therapy model of ADA-SCID on a white board, with yellow GENE THERAPY lettering, a virus vector, cells, arrows and a patient figure" width="2576" height="1932" loading="lazy">
+            </a>
+            <figcaption>Gene Therapy ADA-SCID Model, Angled View</figcaption>
+          </figure>
+          <figure class="g-item">
+            <a class="g-media" href="assets/images/gallery/mini-projects/gene-therapy-ada-scid-model-top-view.jpg">
+              <img src="assets/images/gallery/mini-projects/gene-therapy-ada-scid-model-top-view.jpg" alt="Top view of a hand-made gene therapy model of ADA-SCID showing the viral vector, lymphocytes, cell culture dish, arrows and the SCID patient figure" width="1932" height="2576" loading="lazy">
+            </a>
+            <figcaption>Gene Therapy ADA-SCID Model, Top View</figcaption>
+          </figure>
+        </div>
+        <p class="gallery-empty"><i data-lucide="image"></i>Photos for this section are coming soon.</p>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="footer-brand">Nischal Mahat</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://github.com/nischalmahat" target="_blank" rel="noopener me">GitHub</a>
+    </nav>
+    <span class="footer-note">© <span id="year">2026</span> Nischal Mahat · Lalitpur, Nepal</span>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>if (window.lucide) lucide.createIcons();</script>
+</body>
+</html>

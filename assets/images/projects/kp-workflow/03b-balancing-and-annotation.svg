@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 701" width="520" height="701" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" role="img" aria-label="Balancing and BV-BRC annotation flowchart">
+<title>Balancing and BV-BRC annotation flowchart</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect width="520" height="701" fill="#fff"/>
+<polygon points="54,24 480,24 466,83 40,83" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="70" y="48" font-size="15.5" font-weight="700">273 KEEP genomes</text>
+<text x="70" y="68" font-size="13.5">From the Stage 3 QC report</text>
+<line x1="260.0" y1="83" x2="260.0" y2="122" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="40" y="123" width="440" height="59" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="147" font-size="15.5" font-weight="700">Count genomes per group × continent</text>
+<text x="58" y="167" font-size="13.5">Smallest cell after QC: Animal, Africa = 14</text>
+<line x1="260.0" y1="182" x2="260.0" y2="221" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="40" y="222" width="440" height="80" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="246" font-size="15.5" font-weight="700">Keep 14 genomes in every cell</text>
+<text x="58" y="266" font-size="13.5">15 cells × 14 = 210 genomes</text>
+<text x="58" y="286" font-size="12" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace">Sampling design KP 210.xlsx</text>
+<line x1="260.0" y1="302" x2="260.0" y2="341" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="40" y="342" width="440" height="99" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="366" font-size="15.5" font-weight="700">Upload to BV-BRC and run CGA</text>
+<text x="58" y="386" font-size="13.5">One job per genome, named by Sample ID,</text>
+<text x="58" y="405" font-size="13.5">in Animal / Clinical / Environmental folders</text>
+<text x="58" y="425" font-size="12" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace">BV-BRC Comprehensive Genome Analysis</text>
+<line x1="260.0" y1="441" x2="260.0" y2="480" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="40" y="481" width="440" height="97" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="505" font-size="15.5" font-weight="700">Inside CGA</text>
+<text x="58" y="525" font-size="13.5">Annotation: RASTtk</text>
+<text x="58" y="544" font-size="13.5">AMR genes: AMRFinderPlus (NCBI) and RGI (CARD)</text>
+<text x="58" y="563" font-size="13.5">Virulence genes: VFDB and Victors</text>
+<line x1="260.0" y1="578" x2="260.0" y2="617" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<polygon points="54,618 480,618 466,677 40,677" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="70" y="642" font-size="15.5" font-weight="700">210 CGA jobs in my BV-BRC workspace</text>
+<text x="70" y="662" font-size="13.5">Ready for Stage 4</text>
+</svg>

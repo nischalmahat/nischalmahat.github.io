@@ -1,0 +1,20 @@
+PROFILE PHOTO FOR THE CONTACT PAGE
+
+1. Copy ONE photo of yourself into this folder.
+2. Rename it to:  photo.jpg
+   (photo.jpeg, photo.png and photo.webp also work.)
+3. Open contact.html. The photo appears at the top of your profile card.
+
+Good to know
+- The photo is shown as a square. It is cropped automatically, not stretched,
+  and the crop keeps the upper part of the picture, so your face and upper
+  body stay in view. A portrait or square photo with your head near the top
+  works best.
+- A photo around 800 x 800 pixels or larger looks sharp. Keep the file under
+  about 1 MB so the page loads fast.
+- If this folder has no photo, the page shows the round "N" badge instead,
+  so nothing looks broken.
+- To change the photo later, just replace photo.jpg with a new one of the
+  same name.
+- When you publish the website, upload this "my-photo" folder together with
+  the other files. Do not rename the folder.
