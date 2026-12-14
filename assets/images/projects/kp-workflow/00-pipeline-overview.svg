@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1082" width="760" height="1082" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" role="img" aria-label="Overview of the computational workflow">
+<title>Overview of the computational workflow</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect width="760" height="1082" fill="#fff"/>
+<polygon points="54,24 480,24 466,83 40,83" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="70" y="48" font-size="15.5" font-weight="700">NCBI Pathogen Detection metadata</text>
+<text x="70" y="68" font-size="13.5">All <tspan font-style="italic">K. pneumoniae</tspan> records (CSV)</text>
+<line x1="260.0" y1="83" x2="260.0" y2="122" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="40" y="123" width="440" height="99" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="147" font-size="15.5" font-weight="700">Stage 1. Clean, group and sample</text>
+<text x="58" y="167" font-size="13.5">Clean metadata, add source group and continent,</text>
+<text x="58" y="186" font-size="13.5">stratified random sample</text>
+<text x="58" y="206" font-size="12" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace">Python · pandas · Jupyter</text>
+<line x1="260.0" y1="222" x2="260.0" y2="261" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="270.0" y="246.0" font-size="12.5" font-style="italic" text-anchor="start">300 accession numbers</text>
+<rect x="40" y="262" width="440" height="80" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="286" font-size="15.5" font-weight="700">Stage 2. Download genomes</text>
+<text x="58" y="306" font-size="13.5">One genome at a time, with a log</text>
+<text x="58" y="326" font-size="12" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace">Bash · NCBI datasets · Ubuntu (WSL)</text>
+<line x1="260.0" y1="342" x2="260.0" y2="381" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="270.0" y="366.0" font-size="12.5" font-style="italic" text-anchor="start">300 .fna genome files</text>
+<rect x="40" y="382" width="440" height="99" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="406" font-size="15.5" font-weight="700">Stage 3. Genome quality control</text>
+<text x="58" y="426" font-size="13.5">Duplicates, completeness, contamination,</text>
+<text x="58" y="445" font-size="13.5">contigs, genome size, species</text>
+<text x="58" y="465" font-size="12" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace">Kaggle · CheckM2 · Kleborate · Python</text>
+<rect x="526" y="392.5" width="222" height="78" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="540" y="416.5" font-size="15.5" font-weight="700">Excluded</text>
+<text x="540" y="436.5" font-size="13.5">10 duplicates</text>
+<text x="540" y="455.5" font-size="13.5">17 failed QC</text>
+<line x1="480" y1="431.5" x2="525" y2="431.5" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<line x1="260.0" y1="481" x2="260.0" y2="520" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="270.0" y="505.0" font-size="12.5" font-style="italic" text-anchor="start">273 genomes pass</text>
+<rect x="40" y="521" width="440" height="80" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="545" font-size="15.5" font-weight="700">Balance the design</text>
+<text x="58" y="565" font-size="13.5">14 genomes per group × continent cell</text>
+<text x="58" y="585" font-size="12" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace">Excel design table</text>
+<line x1="260.0" y1="601" x2="260.0" y2="640" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="270.0" y="625.0" font-size="12.5" font-style="italic" text-anchor="start">210 genomes</text>
+<rect x="40" y="641" width="440" height="80" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="665" font-size="15.5" font-weight="700">Genome annotation (BV-BRC CGA)</text>
+<text x="58" y="685" font-size="13.5">Genes, AMR genes, virulence genes, subsystems</text>
+<text x="58" y="705" font-size="12" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace">RASTtk · AMRFinderPlus · CARD · VFDB</text>
+<line x1="260.0" y1="721" x2="260.0" y2="760" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="40" y="761" width="440" height="80" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="785" font-size="15.5" font-weight="700">Stage 4. Extract and validate results</text>
+<text x="58" y="805" font-size="13.5">Pull every result into one table set</text>
+<text x="58" y="825" font-size="12" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace">Python · requests · pandas · openpyxl</text>
+<line x1="260.0" y1="841" x2="260.0" y2="880" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<polygon points="54,881 480,881 466,940 40,940" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="70" y="905" font-size="15.5" font-weight="700">Excel workbook (15 sheets)</text>
+<text x="70" y="925" font-size="13.5">Gene matrices and prevalence tables</text>
+<line x1="260.0" y1="940" x2="260.0" y2="979" stroke="#000" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<rect x="40" y="980" width="440" height="78" rx="2" fill="#fff" stroke="#000" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="58" y="1004" font-size="15.5" font-weight="700">Next stages (planned)</text>
+<text x="58" y="1024" font-size="13.5">Kleborate scores, phylogeny (Codon Tree + iTOL),</text>
+<text x="58" y="1043" font-size="13.5">statistics and figures</text>
+</svg>

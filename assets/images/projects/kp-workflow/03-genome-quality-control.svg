@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1076" width="760" height="1076" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" role="img" aria-label="Stage 3 flowchart: genome quality control">
+<title>Stage 3 flowchart: genome quality control</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect width="760" height="1076" fill="#fff"/>
+<polygon points="54,24 480,24 466,83 40,83" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="70" y="48" font-size="15.5" font-weight="700">300 .fna genomes + Sample ID sheets</text>
+<text x="70" y="68" font-size="13.5">Uploaded as Kaggle datasets</text>
+<line x1="260.0" y1="83" x2="260.0" y2="122" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="40" y="123" width="440" height="99" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="147" font-size="15.5" font-weight="700">Build the manifest</text>
+<text x="58" y="167" font-size="13.5">Each file matched to a Sample ID (KP001–KP300);</text>
+<text x="58" y="186" font-size="13.5">assertions stop the run on any mismatch</text>
+<text x="58" y="206" font-size="12" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace">Python: pandas, re</text>
+<line x1="260.0" y1="222" x2="260.0" y2="261" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="40" y="262" width="440" height="80" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="286" font-size="15.5" font-weight="700">Own FASTA statistics</text>
+<text x="58" y="306" font-size="13.5">Contigs, genome size, N50, GC%, MD5 of sequence</text>
+<text x="58" y="326" font-size="12" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace">Python: hashlib (parallel)</text>
+<line x1="260.0" y1="342" x2="260.0" y2="381" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<polygon points="260.0,382 430.0,430.0 260.0,478 90.0,430.0" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="260.0" y="425.5" font-size="14" font-weight="700" text-anchor="middle">Same MD5 as</text>
+<text x="260.0" y="444.5" font-size="14" font-weight="700" text-anchor="middle">another genome?</text>
+<rect x="526" y="391.0" width="222" height="78" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="540" y="415.0" font-size="15.5" font-weight="700">Remove one copy</text>
+<text x="540" y="435.0" font-size="13.5">10 GCA/GCF duplicates</text>
+<text x="540" y="454.0" font-size="13.5">290 unique remain</text>
+<line x1="430.0" y1="430.0" x2="525" y2="430.0" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="478.0" y="423.0" font-size="12.5" font-style="italic" text-anchor="middle">Yes</text>
+<line x1="260.0" y1="478" x2="260.0" y2="517" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="270.0" y="502.0" font-size="12.5" font-style="italic" text-anchor="start">No</text>
+<rect x="40" y="518" width="440" height="80" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="542" font-size="15.5" font-weight="700">Kleborate (batches of 50)</text>
+<text x="58" y="562" font-size="13.5">Species check and contig statistics</text>
+<text x="58" y="582" font-size="12" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace">Kleborate 3.3.0b1 (conda env)</text>
+<line x1="260.0" y1="598" x2="260.0" y2="637" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="40" y="638" width="440" height="80" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="662" font-size="15.5" font-weight="700">CheckM2 (batches of 25)</text>
+<text x="58" y="682" font-size="13.5">Completeness and contamination</text>
+<text x="58" y="702" font-size="12" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace">CheckM2 1.1.0 (conda env)</text>
+<line x1="260.0" y1="718" x2="260.0" y2="757" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="40" y="758" width="440" height="59" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="58" y="782" font-size="15.5" font-weight="700">Cross-check the three sources</text>
+<text x="58" y="802" font-size="13.5">Own counts vs CheckM2 vs Kleborate (0 differences)</text>
+<line x1="260.0" y1="817" x2="260.0" y2="856" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<polygon points="260.0,857 430.0,905.0 260.0,953 90.0,905.0" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="260.0" y="900.5" font-size="14" font-weight="700" text-anchor="middle">Passes all</text>
+<text x="260.0" y="919.5" font-size="14" font-weight="700" text-anchor="middle">5 QC rules?</text>
+<rect x="526" y="866.0" width="222" height="78" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="540" y="890.0" font-size="15.5" font-weight="700">EXCLUDE</text>
+<text x="540" y="910.0" font-size="13.5">17 genomes, with</text>
+<text x="540" y="929.0" font-size="13.5">the failed rule noted</text>
+<line x1="430.0" y1="905.0" x2="525" y2="905.0" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="478.0" y="898.0" font-size="12.5" font-style="italic" text-anchor="middle">No</text>
+<line x1="260.0" y1="953" x2="260.0" y2="992" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="270.0" y="977.0" font-size="12.5" font-style="italic" text-anchor="start">Yes</text>
+<polygon points="54,993 480,993 466,1052 40,1052" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="70" y="1017" font-size="15.5" font-weight="700">KEEP: 273 genomes</text>
+<text x="70" y="1037" font-size="13.5">QC report (Excel) and results zip</text>
+</svg>

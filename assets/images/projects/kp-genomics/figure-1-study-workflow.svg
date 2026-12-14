@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1548" width="980" height="1548" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" role="img" aria-label="Flowchart of the study workflow in three stages: data acquisition and sampling, quality control and balancing, and genome analysis">
+<title>Figure 1. Flowchart demonstrating the workflow of the study</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect width="980" height="1548" fill="#fff"/>
+<rect x="76" y="32" width="600" height="72" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="94" y="62" font-size="17" font-weight="700">1. Download metadata</text>
+<text x="94" y="86" font-size="15">NCBI Pathogen Detection spreadsheet of <tspan font-style="italic">K. pneumoniae</tspan> isolates</text>
+<rect x="76" y="134" width="600" height="116" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="94" y="164" font-size="17" font-weight="700">2. Clean metadata</text>
+<text x="94" y="188" font-size="15">Remove unnecessary columns</text>
+<text x="94" y="210" font-size="15">Remove records with empty or placeholder entries (“missing”,</text>
+<text x="94" y="232" font-size="15">“unknown”, “not available”, etc.)</text>
+<line x1="376.0" y1="104" x2="376.0" y2="133" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="76" y="280" width="600" height="94" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="94" y="310" font-size="17" font-weight="700">3. Standardize dates and filter</text>
+<text x="94" y="334" font-size="15">Collection date converted to a four-digit year</text>
+<text x="94" y="356" font-size="15">Keep genomes collected from 2018 to 2025</text>
+<line x1="376.0" y1="250" x2="376.0" y2="279" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="76" y="404" width="600" height="94" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="94" y="434" font-size="17" font-weight="700">4. Assign groups and continents</text>
+<text x="94" y="458" font-size="15">Isolation source → clinical, animal or environmental group</text>
+<text x="94" y="480" font-size="15">Country → continent (Australia excluded)</text>
+<line x1="376.0" y1="374" x2="376.0" y2="403" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="76" y="528" width="600" height="94" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="94" y="558" font-size="17" font-weight="700">5. Stratified random sampling</text>
+<text x="94" y="582" font-size="15">20 genomes × 5 continents × 3 source groups</text>
+<text x="94" y="604" font-size="15">= 300 genomes (100 per source group)</text>
+<line x1="376.0" y1="498" x2="376.0" y2="527" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="76" y="652" width="600" height="94" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="94" y="682" font-size="17" font-weight="700">6. Retrieve genomes and sample data</text>
+<text x="94" y="706" font-size="15">Genomes downloaded by assembly number (Bash scripts, Ubuntu)</text>
+<text x="94" y="728" font-size="15">Sample IDs KP001 to KP300; sample table checked manually</text>
+<line x1="376.0" y1="622" x2="376.0" y2="651" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="10" y="12" width="960" height="752" fill="none" stroke="#000" stroke-width="1"/>
+<line x1="58" y1="12" x2="58" y2="764" stroke="#000" stroke-width="1"/>
+<text transform="translate(40 388.0) rotate(-90)" text-anchor="middle" font-size="13.5" font-weight="700" letter-spacing="1.1">A   DATA ACQUISITION AND SAMPLING</text>
+<rect x="76" y="818" width="600" height="94" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="94" y="848" font-size="17" font-weight="700">7. Remove duplicate genomes</text>
+<text x="94" y="872" font-size="15">Identical sequences found by MD5 checksum of contigs;</text>
+<text x="94" y="894" font-size="15">one copy of each duplicate kept</text>
+<rect x="716" y="834.0" width="242" height="62" rx="3" fill="#fff" stroke="#000" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="837.0" y="870.0" text-anchor="middle" font-size="15">Duplicate copies excluded</text>
+<line x1="676" y1="865.0" x2="715" y2="865.0" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="376.0" y1="746" x2="376.0" y2="817" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="76" y="942" width="600" height="116" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="94" y="972" font-size="17" font-weight="700">8. Genome quality control (Kaggle notebook)</text>
+<text x="94" y="996" font-size="15">CheckM2: completeness ≥ 90%, contamination &lt; 5%</text>
+<text x="94" y="1018" font-size="15">Contigs ≤ 500; genome size 4.97 to 6.13 Mb</text>
+<text x="94" y="1040" font-size="15">Kleborate: species is <tspan font-style="italic">K. pneumoniae</tspan> sensu stricto</text>
+<rect x="716" y="969.0" width="242" height="62" rx="3" fill="#fff" stroke="#000" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="837.0" y="1005.0" text-anchor="middle" font-size="15">Genomes failing QC excluded</text>
+<line x1="676" y1="1000.0" x2="715" y2="1000.0" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="376.0" y1="912" x2="376.0" y2="941" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="76" y="1088" width="600" height="94" rx="3" fill="#fff" stroke="#000" stroke-width="2.6"/>
+<text x="94" y="1118" font-size="17" font-weight="700">9. Balanced analysis set</text>
+<text x="94" y="1142" font-size="15">14 genomes in each of 15 subgroups (source group × continent)</text>
+<text x="94" y="1164" font-size="15">210 genomes in total</text>
+<rect x="716" y="1104.0" width="242" height="62" rx="3" fill="#fff" stroke="#000" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="837.0" y="1129.0" text-anchor="middle" font-size="15">Surplus QC-passing</text>
+<text x="837.0" y="1151.0" text-anchor="middle" font-size="15">genomes not used</text>
+<line x1="676" y1="1135.0" x2="715" y2="1135.0" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="376.0" y1="1058" x2="376.0" y2="1087" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="10" y="798" width="960" height="402" fill="none" stroke="#000" stroke-width="1"/>
+<line x1="58" y1="798" x2="58" y2="1200" stroke="#000" stroke-width="1"/>
+<text transform="translate(40 999.0) rotate(-90)" text-anchor="middle" font-size="13.5" font-weight="700" letter-spacing="1.1">B   QUALITY CONTROL AND BALANCING</text>
+<line x1="376.0" y1="1182" x2="376.0" y2="1240" stroke="#000" stroke-width="1.5"/>
+<line x1="213.0" y1="1240" x2="821.0" y2="1240" stroke="#000" stroke-width="1.5"/>
+<rect x="76" y="1254" width="274" height="116" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="94" y="1284" font-size="17" font-weight="700">10a. BV-BRC analysis</text>
+<text x="94" y="1308" font-size="15">RASTtk annotation</text>
+<text x="94" y="1330" font-size="15">AMR and virulence genes</text>
+<text x="94" y="1352" font-size="15">Results compiled with Python</text>
+<line x1="213.0" y1="1240" x2="213.0" y2="1253" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="380" y="1254" width="274" height="116" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="398" y="1284" font-size="17" font-weight="700">10b. Kleborate</text>
+<text x="398" y="1308" font-size="15">Sequence type (MLST)</text>
+<text x="398" y="1330" font-size="15">Virulence score (0–5)</text>
+<text x="398" y="1352" font-size="15">Resistance score (0–3)</text>
+<line x1="517.0" y1="1240" x2="517.0" y2="1253" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="684" y="1254" width="274" height="116" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="702" y="1284" font-size="17" font-weight="700">10c. Phylogeny</text>
+<text x="702" y="1308" font-size="15">BV-BRC Codon Tree (RAxML)</text>
+<text x="702" y="1330" font-size="15">Newick tree visualized</text>
+<text x="702" y="1352" font-size="15">and annotated in iTOL</text>
+<line x1="821.0" y1="1240" x2="821.0" y2="1253" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="213.0" y1="1370" x2="213.0" y2="1399" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="517.0" y1="1370" x2="517.0" y2="1399" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="821.0" y1="1370" x2="821.0" y2="1399" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="76" y="1400" width="882" height="116" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="94" y="1430" font-size="17" font-weight="700">11. Statistics and visualization</text>
+<text x="94" y="1454" font-size="15">95% confidence intervals; group comparisons with exact and non-parametric tests,</text>
+<text x="94" y="1476" font-size="15">Benjamini–Hochberg correction; effect sizes and odds ratio</text>
+<text x="94" y="1498" font-size="15">Heatmaps, bubble grids and annotated tree</text>
+<rect x="10" y="1234" width="960" height="300" fill="none" stroke="#000" stroke-width="1"/>
+<line x1="58" y1="1234" x2="58" y2="1534" stroke="#000" stroke-width="1"/>
+<text transform="translate(40 1384.0) rotate(-90)" text-anchor="middle" font-size="13.5" font-weight="700" letter-spacing="1.1">C   GENOME ANALYSIS</text>
+</svg>

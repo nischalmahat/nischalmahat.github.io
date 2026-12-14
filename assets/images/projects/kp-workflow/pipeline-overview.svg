@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 966" width="640" height="966" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" role="img" aria-label="Workflow of my Klebsiella pneumoniae genomics project">
+<title>Workflow of my Klebsiella pneumoniae genomics project</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect width="640" height="966" fill="#fff"/>
+<rect x="85.0" y="20" width="330" height="62" rx="31.0" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="250" y="48.0" font-size="16" font-weight="700" text-anchor="middle">NCBI metadata (CSV)</text>
+<text x="250" y="68.0" font-size="13" font-weight="400" text-anchor="middle">Pathogen Detection records</text>
+<rect x="85.0" y="128" width="330" height="62" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="250" y="156.0" font-size="16" font-weight="700" text-anchor="middle">1. Clean and sample</text>
+<text x="250" y="176.0" font-size="13" font-weight="400" text-anchor="middle">Python, pandas</text>
+<rect x="85.0" y="236" width="330" height="62" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="250" y="264.0" font-size="16" font-weight="700" text-anchor="middle">2. Download genomes</text>
+<text x="250" y="284.0" font-size="13" font-weight="400" text-anchor="middle">Bash, NCBI datasets</text>
+<rect x="85.0" y="344" width="330" height="62" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="250" y="372.0" font-size="16" font-weight="700" text-anchor="middle">3. Quality control</text>
+<text x="250" y="392.0" font-size="13" font-weight="400" text-anchor="middle">CheckM2, Kleborate (Kaggle)</text>
+<rect x="85.0" y="452" width="330" height="62" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="250" y="480.0" font-size="16" font-weight="700" text-anchor="middle">Balance design</text>
+<text x="250" y="500.0" font-size="13" font-weight="400" text-anchor="middle">14 genomes per cell</text>
+<rect x="85.0" y="560" width="330" height="62" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="250" y="588.0" font-size="16" font-weight="700" text-anchor="middle">Annotation</text>
+<text x="250" y="608.0" font-size="13" font-weight="400" text-anchor="middle">BV-BRC CGA</text>
+<rect x="85.0" y="668" width="330" height="62" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="250" y="696.0" font-size="16" font-weight="700" text-anchor="middle">4. Collect results</text>
+<text x="250" y="716.0" font-size="13" font-weight="400" text-anchor="middle">Python, BV-BRC API</text>
+<rect x="85.0" y="776" width="330" height="62" rx="31.0" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="250" y="804.0" font-size="16" font-weight="700" text-anchor="middle">Excel workbook</text>
+<text x="250" y="824.0" font-size="13" font-weight="400" text-anchor="middle">15 sheets</text>
+<line x1="250" y1="82" x2="250" y2="127" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="250" y1="190" x2="250" y2="235" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="250" y1="298" x2="250" y2="343" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="250" y1="406" x2="250" y2="451" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="250" y1="514" x2="250" y2="559" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="250" y1="622" x2="250" y2="667" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="250" y1="730" x2="250" y2="775" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="262" y="218.0" font-size="13.5" font-weight="400" text-anchor="start" font-style="italic">300 accessions</text>
+<text x="262" y="326.0" font-size="13.5" font-weight="400" text-anchor="start" font-style="italic">300 genomes</text>
+<text x="262" y="434.0" font-size="13.5" font-weight="400" text-anchor="start" font-style="italic">273 pass</text>
+<text x="262" y="542.0" font-size="13.5" font-weight="400" text-anchor="start" font-style="italic">210 genomes</text>
+<rect x="445.0" y="344" width="170" height="62" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="530" y="372.0" font-size="16" font-weight="700" text-anchor="middle">Removed: 27</text>
+<text x="530" y="392.0" font-size="13" font-weight="400" text-anchor="middle">10 duplicates, 17 failed</text>
+<line x1="415.0" y1="375.0" x2="444" y2="375.0" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="250" y1="838" x2="250" y2="883" stroke="#000" stroke-width="1.5" marker-end="url(#ah)" stroke-dasharray="6 4"/>
+<rect x="85.0" y="884" width="330" height="62" rx="3" fill="#fff" stroke="#000" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="250" y="912.0" font-size="16" font-weight="700" text-anchor="middle">Next (in progress)</text>
+<text x="250" y="932.0" font-size="13" font-weight="400" text-anchor="middle">Kleborate typing, tree, statistics</text>
+</svg>
